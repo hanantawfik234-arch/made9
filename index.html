@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:black;
+}
+
+video{
+  width:100%;
+  height:100vh;
+  object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<video id="myVideo" muted playsinline>
+  <source src="video.mp4.mp4" type="video/mp4">
+</video>
+
+<script>
+const video = document.getElementById("myVideo");
+
+// تشغيل مضمون للموبايل
+function startVideo(){
+  video.play().then(() => {
+    console.log("video playing");
+  }).catch(() => {
+    console.log("tap required");
+  });
+}
+
+// تشغيل عند فتح الصفحة أو أول لمس
+startVideo();
+document.body.addEventListener("touchstart", startVideo, {once:true});
+document.body.addEventListener("click", startVideo, {once:true});
+
+// لما الفيديو يخلص ينقل الصفحة
+video.addEventListener("ended", () => {
+  window.location.href = "index1.html";
+});
+</script>
+
+</body>
+</html>
